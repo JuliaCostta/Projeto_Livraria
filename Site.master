@@ -1,0 +1,53 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ProjetoLivraria.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+    <meta charset="UTF-8" />
+    <title>SAGRES Livraria</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="content-wrapper">
+            <div class="header">
+                <h1>SAGRES Livraria</h1>
+
+                <dx:ASPxMenu
+                    ID="HeaderMenu"
+                    runat="server"
+                    Orientation="Horizontal"
+                    ItemAutoWidth="False"
+                    Width="100%">
+                    <Items>
+                        <dx:MenuItem
+                            Text="Gerenciamento de Autores"
+                            NavigateUrl="~/Livraria/GerenciamentoAutores.aspx" />
+                        <dx:MenuItem
+                            Text="Gerenciamento de Editores"
+                            NavigateUrl="~/Livraria/GerenciamentoEditores.aspx" />
+                        <dx:MenuItem
+                            Text="Gerenciamento de Categorias"
+                            NavigateUrl="~/Livraria/GerenciamentoTipoLivro.aspx" />
+                        <dx:MenuItem
+                            Text="Gerenciamento de Livros"
+                            NavigateUrl="~/Livraria/GerenciamentoLivros.aspx" />
+                    </Items>
+                    <border borderwidth="0px" />
+                    <paddings padding="0px" />
+                </dx:ASPxMenu>
+            </div>
+
+            <div class="content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+
+            <div class="footer">
+                <p>&copy; <%: DateTime.Now.Year %> - SAGRES Livraria copyright</p>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
